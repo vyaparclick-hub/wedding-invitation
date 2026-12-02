@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Gallery — Maya & Arjun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="gallery-page">
+
+  <!-- ചിത്രശലഭങ്ങൾ -->
+  <canvas id="butterfly-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="gallery-header">
+    <a href="index.html" class="back-btn">← Back to Invitation</a>
+    <h1 class="gallery-title">Our Memories</h1>
+    <p class="gallery-subtitle">A little collection of moments we love</p>
+  </header>
+
+  <!-- Photos Section -->
+  <section class="gallery-section">
+    <h2 class="section-title">Photos</h2>
+
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="engagement">Engagement</button>
+      <button class="filter-btn" data-filter="wedding">Wedding</button>
+      <button class="filter-btn" data-filter="candid">Candid</button>
+    </div>
+
+      <div class="gallery-grid coverflow-grid" id="photo-grid">
+      <!-- ഓരോ ചിത്രവും ഒരു ഡിവിനുള്ളിൽ ആണ് (Hover ഇഫക്റ്റിന്) -->
+      <div class="gallery-item" data-category="engagement" onclick="openLightbox(this.querySelector('img'))">
+        <img src="images/gallery1.jpg" alt="Memory 1" loading="lazy">
+        <div class="gallery-hover">View Photo</div>
+      </div>
+      <div class="gallery-item" data-category="wedding" onclick="openLightbox(this.querySelector('img'))">
+        <img src="images/gallery2.jpg" alt="Memory 2" loading="lazy">
+        <div class="gallery-hover">View Photo</div>
+      </div>
+      <div class="gallery-item" data-category="candid" onclick="openLightbox(this.querySelector('img'))">
+        <img src="images/gallery3.jpg" alt="Memory 3" loading="lazy">
+        <div class="gallery-hover">View Photo</div>
+      </div>
+      <div class="gallery-item" data-category="engagement" onclick="openLightbox(this.querySelector('img'))">
+        <img src="images/gallery4.jpg" alt="Memory 4" loading="lazy">
+        <div class="gallery-hover">View Photo</div>
+      </div>
+      <div class="gallery-item" data-category="wedding" onclick="openLightbox(this.querySelector('img'))">
+        <img src="images/gallery5.jpg" alt="Memory 5" loading="lazy">
+        <div class="gallery-hover">View Photo</div>
+      </div>
+    </div>
+  </section>
+
+     <!-- Videos Section -->
+  <section class="gallery-section" style="padding-top: 0;">
+    <h2 class="section-title">Videos</h2>
+    <div class="video-grid">
+      
+      <div class="video-item youtube-facade" data-video-id="GXodhkScq5c">
+        <img src="https://img.youtube.com/vi/GXodhkScq5c/maxresdefault.jpg" alt="Wedding Video Thumbnail">
+        <button class="play-btn">▶</button>
+      </div>
+
+      <div class="video-item youtube-facade" data-video-id="e1-XXyEi9Lc">
+        <img src="https://img.youtube.com/vi/e1-XXyEi9Lc/maxresdefault.jpg" alt="Malayalam Hits Thumbnail">
+        <button class="play-btn">▶</button>
+      </div>
+
+    </div>
+  </section>
+  
+
+  <!-- Back to Invitation -->
+  <div class="back-section">
+    <a href="index.html" class="btn btn-large">← Back to Invitation</a>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <span class="lightbox-prev" onclick="event.stopPropagation(); navigateLightbox(-1)">‹</span>
+    <img id="lightbox-img" src="" alt="Enlarged photo" onclick="event.stopPropagation()">
+    <span class="lightbox-next" onclick="event.stopPropagation(); navigateLightbox(1)">›</span>
+  </div>
+
+  <script src="js/butterflies.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

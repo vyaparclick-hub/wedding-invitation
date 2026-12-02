@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maya & Arjun — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c9a96e">
+  
+</head>
+<body class="audio-reactive">
+  <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <!-- Golden Particles -->
+    <div id="particles-container"></div>
+
+  <!-- ചിത്രശലഭങ്ങൾ -->
+  <canvas id="butterfly-canvas"></canvas>
+
+  <!-- ഫ്ലോട്ടിംഗ് പൂവിതളുകൾ -->
+  <div id="petals-container"></div>
+
+  <!-- സംഗീതം -->
+  <audio id="bg-music" loop>
+    <source src="music/background.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- എൻവലപ്പ് ഓപ്പണിംഗ് -->
+  <div id="envelope-screen" class="envelope-screen">
+    <div class="envelope-wrapper">
+      <div class="envelope">
+        <div class="wax-seal" id="wax-seal">
+          <span class="seal-initials">M &amp; A</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+      </div>
+      <p class="open-text">Open when you're ready ♡</p>
+    </div>
+  </div>
+
+  <!-- പ്രധാന ഉള്ളടക്കം -->
+  <main id="main-content" class="hidden">
+
+<section class="hero">
+  <div class="hero-slideshow">
+    <div class="hero-slide active" style="background-image: url('images/hero1.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('images/hero2.jpg');"></div>
+    <div class="hero-slide" style="background-image: url('images/hero3.jpg');"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-subtitle fade-up">Together with their families</p>
+    <h1 class="hero-names fade-up">Maya <span class="amp">&amp;</span> Arjun</h1>
+    <p class="hero-date fade-up" id="typewriter-date"></p>
+    <p class="hero-location fade-up" id="typewriter-location"></p>
+    <a href="#countdown" class="hero-scroll fade-up">Scroll to begin ↓</a>
+  </div>
+  
+</section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section section-bg" style="background-image: url('images/bg-countdown.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">Every second, a little closer</h2>
+        <div class="countdown" id="countdown">
+          <div class="countdown-item glass"><span id="days">0</span><small>Days</small></div>
+          <div class="countdown-item glass"><span id="hours">0</span><small>Hours</small></div>
+          <div class="countdown-item glass"><span id="minutes">0</span><small>Minutes</small></div>
+          <div class="countdown-item glass"><span id="seconds">0</span><small>Seconds</small></div>
+        </div>
+        <a href="#" class="btn btn-outline" id="add-to-calendar">Add to Calendar</a>
+      </div>
+      
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section section-bg" style="background-image: url('images/bg-story.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">How we got here</h2>
+        <div class="timeline">
+          <div class="timeline-item glass reveal">
+            <span class="timeline-year">2019</span>
+              <div class="parallax-container">
+                <img src="images/timeline1.jpg" alt="2019" class="timeline-img parallax-img">
+            </div><!-- പുതിയത് -->
+            <h3>A borrowed umbrella</h3>
+            <p>A downpour outside a Charleston bookshop...</p>
+          </div>
+          <div class="timeline-item glass reveal">
+            <span class="timeline-year">2021</span>
+            <div class="parallax-container">
+              <img src="images/timeline2.jpg" alt="2021" class="timeline-img parallax-img">
+            </div>
+            <h3>A standing Sunday invitation</h3>
+            <p>Her family one week, his the next, for two whole years. We learned each other's coffee orders, each other's cousins.</p>
+          </div>
+          <div class="timeline-item glass reveal">
+            <span class="timeline-year">2024</span>
+            <div class="parallax-container">
+              <img src="images/timeline3.jpg" alt="2024" class="timeline-img parallax-img">
+            </div>
+            <h3>The question by the water</h3>
+            <p>On an ordinary Sunday by the Ashley River, Arjun knelt in wet grass. Maya said yes before he finished the sentence.</p>
+          </div>
+          <div class="timeline-item glass reveal">
+            <span class="timeline-year">2027</span>
+            <div class="parallax-container">
+              <img src="images/timeline4.png" alt="2027" class="timeline-img parallax-img">
+            </div>
+            <h3>Now it's your turn</h3>
+            <p>One June evening, everyone we love on one lawn. That's the whole plan, and it's our favourite one yet.</p>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="schedule-section section-bg" style="background-image: url('images/bg-schedule.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">How the day unfolds</h2>
+        <div class="schedule-list">
+          <div class="schedule-item glass reveal"><span class="schedule-time">3:30 pm</span><div><h3>Gates open</h3><p>Arrive unhurried — there's shade, something cold to drink, and a seat with your name on it.</p></div></div>
+          <div class="schedule-item glass reveal"><span class="schedule-time">4:00 pm</span><div><h3>The ceremony</h3><p>Out on the lawn, short and true. Half an hour later, we'll be married.</p></div></div>
+          <div class="schedule-item glass reveal"><span class="schedule-time">4:30 pm</span><div><h3>Golden hour &amp; glasses</h3><p>Cocktails under the trees while we sneak off for photographs.</p></div></div>
+          <div class="schedule-item glass reveal"><span class="schedule-time">6:00 pm</span><div><h3>Supper at the long table</h3><p>A real dinner, seasonal and Southern, with toasts that will absolutely run long.</p></div></div>
+          <div class="schedule-item glass reveal"><span class="schedule-time">8:00 pm</span><div><h3>The first dance</h3><p>We open the floor — then it belongs to everyone until the band gives out.</p></div></div>
+          <div class="schedule-item glass reveal"><span class="schedule-time">11:00 pm</span><div><h3>One last song</h3><p>We wind down by the water and the shuttle carries everyone safely home.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE -->
+    <section class="venue-section section-bg" style="background-image: url('images/bg-venue.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">Where to find us</h2>
+        <div class="venue-content glass reveal">
+          <div class="venue-info">
+            <h3>Ramada By Wyndham</h3> <!-- സ്ഥലത്തിന്റെ പേര് നൽകുക -->
+            <p>Kumbalam, Panangad, Kochi, Kerala</p> <!-- വിലാസം നൽകുക -->
+            <p class="venue-date">14 June 2027 · 4:00 PM</p>
+          </div>
+          <div class="venue-map">
+            <iframe
+                src="https://maps.google.com/maps?q=9.888344,76.316631&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+          </div>
+        </div>
+        <div class="directions-form glass reveal">
+          <h3>Get directions</h3>
+          <input type="text" id="from-location" placeholder="Enter your starting point">
+          <button class="btn" onclick="getDirections()">Find Route</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="dresscode-section section-bg" style="background-image: url('images/bg-dresscode.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">What to wear</h2>
+        <p class="reveal">Garden semi-formal, kind to grass: linen, easy dresses, nothing stiff. Leave white to the bride, and thin heels at home.</p>
+        <div class="color-palette reveal">
+          <span class="swatch" style="background:#c9a96e;" data-color="Gold"></span>
+          <span class="swatch" style="background:#e8d5c4;" data-color="Beige"></span>
+          <span class="swatch" style="background:#8fa68e;" data-color="Green"></span>
+          <span class="swatch" style="background:#d4a5a5;" data-color="Pink"></span>
+          <span class="swatch" style="background:#6b7b8c;" data-color="Blue"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIFTS -->
+    <section class="gifts-section section-bg" style="background-image: url('images/bg-gifts.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">On gifts</h2>
+        <p class="reveal">Having you there is the gift. If you'd like to add to our first-home fund, a card on the day is more than enough — please sign it so we know who to hug.</p>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp-section section-bg" style="background-image: url('images/bg-rsvp.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">Say you'll be there</h2>
+        <form class="rsvp-form glass reveal" id="rsvp-form" action="https://formspree.io/f/mjywraee" method="POST">
+          <div class="form-step active" data-step="1">
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+            <button type="button" class="btn next-step">Next →</button>
+          </div>
+          <div class="form-step" data-step="2">
+            <label>Number of guests (including you)</label>
+            <input type="number" name="guests" min="1" value="1">
+            <button type="button" class="btn prev-step">← Back</button>
+            <button type="button" class="btn next-step">Next →</button>
+          </div>
+          <div class="form-step" data-step="3">
+            <label>Dietary requirements / special requests</label>
+            <textarea name="requests" rows="3" maxlength="300"></textarea>
+            <label>Song request</label>
+            <input type="text" name="song" placeholder="What song will get you dancing?">
+            <button type="button" class="btn prev-step">← Back</button>
+            <button type="submit" class="btn">Send RSVP ♡</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section section-bg" style="background-image: url('images/bg-faq.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">Good to know</h2>
+        <div class="faq-item glass reveal">
+          <button class="faq-question">Can I bring children?</button>
+          <div class="faq-answer"><p>Absolutely! This is a family celebration, and we would be delighted to have your little ones join us. Their laughter will only make our day brighter. Please do let us know in your RSVP so we can make sure they are comfortable!</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <button class="faq-question">Is there parking?</button>
+          <div class="faq-answer"><p>Yes, complimentary parking is available at the venue. Follow signs for guest parking.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <button class="faq-question">What about accessibility?</button>
+          <div class="faq-answer"><p>The venue is fully accessible. Please let us know in your RSVP if you need any assistance.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISHING WALL -->
+    <section class="wishing-wall-section section-bg" style="background-image: url('images/bg-wishes.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <h2 class="section-title shimmer">Leave a wish</h2>
+        <form id="wish-form" class="wish-form glass reveal" action="https://formspree.io/f/mjywraee" method="POST">
+          <input type="text" name="wish_name" placeholder="Your name" required>
+          <textarea name="wish_message" placeholder="Your message for the couple" rows="3" required></textarea>
+          <button type="submit" class="btn">Send Wish ♡</button>
+        </form>
+          <div id="wishes-display" class="wishes-display floating-wishes"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY LINK -->
+    <section class="gallery-link-section section-bg" style="background-image: url('images/bg-gallery.jpg');">
+      <div class="section-overlay"></div>
+      <div class="section-content">
+        <a href="gallery.html" class="btn btn-large reveal">View Our Gallery →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Virtual Toast -->
+   <button id="send-love-btn" class="send-love-btn">❤️ Send Love</button>
+  <button id="toast-btn" class="toast-btn">🥂 Raise a Toast</button>
+  
+  <script src="js/particles.js"></script>
+  <script src="js/butterflies.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/script.js"></script>
+  
+  <div id="music-player" class="music-player">
+  <div class="music-info">
+    <span class="music-title">Wedding BGM</span>
+    <div class="music-bars">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+  </div>
+  <button id="music-toggle" class="music-toggle" title="Toggle music">🔊</button>
+</div>
+  <button id="back-to-top" class="back-to-top" title="Go to top">↑</button>
+  <a href="tel:+919400377066" class="dev-contact-btn">📞 Developer Support</a>
+<!-- Calendar Popup -->
+<div id="calendar-popup" class="popup-overlay">
+  <div class="popup-content">
+    <h3>Add to your Calendar</h3>
+    <a href="YOUR_GOOGLE_CALENDAR_LINK" target="_blank" class="btn">Google Calendar</a>
+    <button onclick="downloadICS()" class="btn btn-outline">Apple / Outlook</button>
+    <button onclick="closeCalendar()" class="close-btn">&times;</button>
+  </div>
+</div>
+</body>
+</html>
